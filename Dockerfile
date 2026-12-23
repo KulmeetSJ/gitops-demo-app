@@ -3,7 +3,7 @@
 # ---- build stage: compile and split the Spring Boot jar into cache-friendly layers ----
 # Official Maven image (pinned by digest) so the build never downloads Maven itself:
 # fewer network fetches during docker build = fewer flaky CI runs (see RESULTS.md, incident 2026-11-19).
-FROM maven:3.10.0-eclipse-temurin-21-noble@sha256:f6d6c7eb62ca6a7034c17bb04a6177a8269ca38e3a1febf95094dfcd97d1305b AS build
+FROM maven:3.10.2-eclipse-temurin-25-noble@sha256:db9554e1ea4a75d085d4bd2b66ea3d637cdf71c964823a1302d18b21bd60a558 AS build
 WORKDIR /src
 COPY pom.xml ./
 RUN --mount=type=cache,target=/root/.m2 mvn -B -q dependency:go-offline
